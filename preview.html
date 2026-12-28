@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinder · Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#301d18,transparent 62%),#100f11;color:#fff7ee;font:15px system-ui;min-height:100vh}
+main{width:min(900px,94%);margin:auto;padding:7vh 0}
+header,section,footer,aside{display:flex;align-items:center;gap:12px}
+header{font-size:24px;font-weight:650;letter-spacing:-1px}
+small{font:11px ui-monospace,monospace;letter-spacing:2px;color:#efa378;margin-left:auto}
+h1{font-size:clamp(28px,5vw,52px);letter-spacing:-.05em;margin:6vh 0 10px}
+p{margin:0 0 36px;color:#c5b8b2;font-size:16px}
+article{border:1px solid #403736;border-radius:18px;background:#201e20;overflow:hidden;box-shadow:0 20px 80px #0004}
+section{padding:18px 22px;font-size:18px;font-weight:600}
+section span{color:#baaea8;font-size:13px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+tr{background:#201e20;border-top:1px solid #383436}
+tr:hover{background:#2b2728}
+td{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:66px;padding:0 8px;font-size:14px}
+td:first-child{width:70px;text-align:center}
+td:nth-child(2){width:21%;font-weight:600}
+td:nth-child(4){width:90px;color:#b7aead;font-size:12px}
+td:last-child{width:60px}
+i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font:600 13px system-ui}
+button{border:0;border-radius:10px;background:transparent;color:#ff976c;cursor:pointer;font:600 14px system-ui;padding:10px}
+button:hover,button:focus-visible{background:#ff6c3224}
+svg{display:block}
+section button{margin-left:auto}
+footer{margin-top:16px;height:52px;color:#bbb1ac;font-size:13px}
+aside{margin-left:auto;color:white}
+[hidden]{display:none}
+@media(max-width:600px){td:first-child,td:nth-child(4){display:none}td:nth-child(2){width:31%;padding-left:12px}td{font-size:12px}footer{font-size:11px}}
+</style>
+<main>
+<header><img src="mark.svg" width="34" alt="">Cinder<small>LOCAL PREVIEW</small></header>
+<h1>Watch your mail go up in flames.</h1>
+<p>Click a trash can to try the effect. These sample emails are safe to burn.</p>
+<article><section>Inbox <span id="count"></span><button id="reset">Reset inbox</button></section>
+<table><tbody></tbody></table></article>
+<footer><span id="note">Your real inbox stays untouched.</span><aside hidden>Moved to Trash <button id="undo">Undo</button></aside></footer>
+</main>
+<script src="fire.js"></script>
+<script src="gmail.js"></script>
+<script>
+const messages=[
+ ['Orbit Travel','Your window seat is confirmed','10:42 AM','#423253','#ddb8ff'],
+ ['Alex Rivera','Re: Friday dinner plans','9:18 AM','#563526','#ffb489'],
+ ['Studio North','New proofs for the winter collection','8:57 AM','#244543','#98ded1'],
+ ['The Daily','Five stories to start your morning','7:00 AM','#52452b','#ffd584'],
+ ['Maya Chen','Photos from the trail','Yesterday','#2c3f57','#a6ceff']
+]
+const list=document.querySelector('tbody'), notice=document.querySelector('aside'), stack=[]
+function update(){
+ document.querySelector('#count').textContent=list.rows.length
+ notice.hidden=!stack.length
+}
+function reset(){
+ list.replaceChildren()
+ stack.length=0
+ for(const [sender,title,time,bg,color] of messages){
+  const row=list.insertRow()
+  row.className='zA'
+  row.innerHTML=`<td><i style="background:${bg};color:${color}">${sender[0]}</i></td><td>${sender}</td><td>${title}</td><td>${time}</td><td><button aria-label="Delete" title="Delete"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg></button></td>`
+  row.querySelector('button').onclick=()=>{stack.push([row,row.nextSibling]);row.remove();update()}
+ }
+ update()
+}
+document.querySelector('#undo').onclick=()=>{list.insertBefore(...stack.pop());update()}
+document.querySelector('#reset').onclick=reset
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('#note').textContent='Animation disabled by your reduced motion setting.'
+reset()
+</script></html>

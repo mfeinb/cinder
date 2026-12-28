@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Cinder — Fire for Gmail",
+  "version": "1.4.0",
+  "description": "Watch messages burn away when you move them to Trash in Gmail.",
+  "icons": {"16":"16.png","48":"48.png","128":"128.png"},
+  "content_scripts": [{
+    "matches": ["https://mail.google.com/*"],
+    "js": ["fire.js", "gmail.js"],
+    "run_at": "document_idle"
+  }]
+}
