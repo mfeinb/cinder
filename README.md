@@ -1,6 +1,10 @@
 # Cinder
 
-Open preview.html in Chrome for a sample inbox. The demo works offline.
+Cinder turns deleting a Gmail message into a seven-second burn. The message curls like paper, catches fire, and breaks apart into glowing embers.
+
+![A sample email burning in Cinder’s offline preview, with flames, drifting smoke, and glowing embers](preview.png)
+
+To try the animation offline, open [preview.html](preview.html) in Chrome and click a trash can in the sample inbox.
 
 ## Install
 
